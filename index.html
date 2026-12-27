@@ -250,15 +250,14 @@
     </div>
   </div>
 
-   <!-- CARRUSEL CUADRADO PERFECTO -->
-  <div class="flex flex-col items-center justify-center my-8">
-    <div class="carrusel-cuadrado" id="carruselPortada">
-      <div class="carrusel-cuadrado-inner" id="carruselPortadaInner">
-        <!-- Las imágenes se cargan con JS -->
-      </div>
-      <button class="carrusel-cuadrado-btn prev" onclick="moverCarruselPortada(-1)">❮</button>
-      <button class="carrusel-cuadrado-btn next" onclick="moverCarruselPortada(1)">❯</button>
-    </div>
+   <div class="flex flex-col items-center justify-center my-8">
+  <div class="carrusel-cuadrado" id="carruselPortada">
+    <div class="carrusel-cuadrado-inner" id="carruselPortadaInner"></div>
+    <button class="carrusel-cuadrado-btn prev" onclick="moverCarruselPortada(-1)">❮</button>
+    <button class="carrusel-cuadrado-btn next" onclick="moverCarruselPortada(1)">❯</button>
+  </div>
+  <div class="carrusel-puntitos" id="indicadoresPortada"></div>
+</div>
     <!-- Los puntitos ahora van afuera, abajo del cuadrado -->
     <div class="carrusel-puntitos" id="indicadoresPortada"></div>
   </div>

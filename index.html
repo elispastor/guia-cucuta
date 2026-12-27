@@ -76,81 +76,71 @@
     50% { box-shadow: 0 0 30px 10px rgba(251,191,36,0.7); }
   }
 
-    /* CARRUSEL CUADRADO PERFECTO Y RESPONSIVO */
-  .carrusel-cuadrado {
-    position: relative;
-    width: 90%; /* Ocupa el 90% en celular */
-    max-width: 400px; /* En PC no crece más de 400px */
-    aspect-ratio: 1/1; /* El contenedor es cuadrado */
-    overflow: hidden;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-    background: #000;
-    border: 3px solid #fbbf24;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end; /* Alinea el texto abajo */
-  }
-  .carrusel-cuadrado-inner {
-    display: flex;
-    height: 100%;
-    width: 100%;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .carrusel-cuadrado-slide {
-    min-width: 100%;
-    height: 100%;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end; /* La foto arriba, el texto abajo */
-    position: relative;
-    background: #000;
-  }
-  .carrusel-cuadrado-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* La foto llena el cuadrado */
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-  }
-  /* La franja del nombre del negocio */
-  .carrusel-cuadrado-nombre {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    background: rgba(11, 28, 58, 0.95); /* Fondo azul oscuro semitransparente */
-    color: #ffffff;
-    padding: 10px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-top: 2px solid #fbbf24;
-    box-shadow: 0 -5px 15px rgba(0,0,0,0.5);
-  }
-  .carrusel-cuadrado-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(11, 28, 58, 0.7);
-    color: #fbbf24;
-    border: 1px solid #fbbf24;
-    font-size: 1.2rem;
-    padding: 8px 12px;
-    cursor: pointer;
-    z-index: 10;
-    border-radius: 50%;
-    transition: 0.3s;
-  }
-  .carrusel-cuadrado-btn:hover { background: #fbbf24; color: #0b1c3a; }
-  .carrusel-cuadrado-btn.prev { left: 10px; }
-  .carrusel-cuadrado-btn.next { right: 10px; }
+   /* CARRUSEL CUADRADO PERFECTO Y RESPONSIVO */
+.carrusel-cuadrado {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  background: #000;
+  border: 3px solid #fbbf24;
+  margin: 0 auto;
+}
+
+.carrusel-cuadrado-inner {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carrusel-cuadrado-slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.carrusel-cuadrado-slide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.carrusel-cuadrado-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-cuadrado-nombre {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background: rgba(11, 28, 58, 0.95);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-top: 2px solid #fbbf24;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
   
   /* Puntitos abajo del cuadrado */
   .carrusel-puntitos {

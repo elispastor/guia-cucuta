@@ -682,24 +682,22 @@ function iniciarCarruselPortada() {
 
   for (let i = 1; i <= totalFotosPortada; i++) {
     const data = datosFotos[i];
-    let contenidoFoto = `<img src="${i}.jpg" alt="Negocio ${i}">`;
-    let nombreNegocio = data ? `<div class="carrusel-cuadrado-nombre">${data.nombre}</div>` : '';
+    const nombre = data ? data.nombre : '';
+    const link = data ? data.link : '';
 
-    // Si tiene link, envolvemos la imagen y el nombre
-    if (data && data.link) {
-      contenidoFoto = `<a href="${data.link}" target="_blank" style="width:100%; height:100%; display:block; cursor:pointer; position:relative;">${contenidoFoto}${nombreNegocio}</a>`;
-    } else {
-      contenidoFoto = `<div style="width:100%; height:100%; position:relative;">${contenidoFoto}${nombreNegocio}</div>`;
-    }
-
-    html += `
-      <div class="carrusel-cuadrado-slide">
-        ${contenidoFoto}
-      </div>
+    const contenido = `
+      <img src="${i}.jpg" alt="Negocio ${i}">
+      ${nombre ? `<div class="carrusel-cuadrado-nombre">${nombre}</div>` : ''}
     `;
+
+    const slide = link
+      ? `<a href="${link}" target="_blank" rel="noopener">${contenido}</a>`
+      : `<div style="width:100%;height:100%;position:relative;">${contenido}</div>`;
+
+    html += `<div class="carrusel-cuadrado-slide">${slide}</div>`;
     puntos += `<span class="indicator ${i === 1 ? 'active' : ''}" onclick="irAlPortada(${i-1})"></span>`;
   }
-  
+
   contenedor.innerHTML = html;
   indicadores.innerHTML = puntos;
 
